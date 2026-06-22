@@ -101,22 +101,6 @@ app.get('/health', (req, res) => {
   });
 });
 
-app.post('/api/send-email', sendEmailRoute);
-
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: `Route ${req.method} ${req.path} not found`
-  });
-});
-
-app.use((err, req, res, next) => {
-  console.error('Server Error:', err);
-  res.status(500).json({
-    success: false,
-    message: 'Internal server error. Please try again later.'
-  });
-});
 
 const net = require('net');
 
@@ -139,7 +123,22 @@ app.get('/test-smtp', (req, res) => {
   });
 });
 
+app.post('/api/send-email', sendEmailRoute);
 
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route ${req.method} ${req.path} not found`
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error('Server Error:', err);
+  res.status(500).json({
+    success: false,
+    message: 'Internal server error. Please try again later.'
+  });
+});
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running on port ${PORT}`);
