@@ -118,6 +118,29 @@ app.use((err, req, res, next) => {
   });
 });
 
+const net = require('net');
+
+app.get('/test-smtp', (req, res) => {
+  const socket = net.createConnection(587, 'smtp.gmail.com');
+  socket.setTimeout(5000);
+  
+  socket.on('connect', () => {
+    socket.destroy();
+    res.json({ success: true, message: 'Port 587 is OPEN - SMTP works!' });
+  });
+  
+  socket.on('error', (err) => {
+    res.json({ success: false, message: 'Port 587 BLOCKED: ' + err.message });
+  });
+  
+  socket.on('timeout', () => {
+    socket.destroy();
+    res.json({ success: false, message: 'Port 587 TIMEOUT - likely blocked' });
+  });
+});
+
+
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📧 Email endpoint: /api/send-email`);
